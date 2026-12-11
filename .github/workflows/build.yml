@@ -14,6 +14,11 @@ jobs:
       - name: Extract source
         run: unzip -o CINEPRO_v1.1_A15_source.zip
 
+      - name: Fix Camera import
+        working-directory: CINEPRO_v1.1
+        run: |
+          sed -i '/^import androidx\.camera\.core\.\*$/a import androidx.camera.core.Camera' app/src/main/java/com/cinepro/camera/MainActivity.kt
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
